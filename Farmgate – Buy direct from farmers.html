@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Farmgate – Buy direct from farmers</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f8f1;--surface:#fff;--ink:#1d2a1b;--mute:#5d6b58;--line:#d9e2cf;--green:#2e6b3a;--on-green:#fff;--gold:#e0a100;--t1:#dcebc9;--t2:#f3e3b0;--t3:#e5d6c8;--t4:#d3e1e6;color-scheme:light;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#141a12;--surface:#1d261b;--ink:#e8efe2;--mute:#a1b09a;--line:#2f3b2c;--green:#7fc58b;--on-green:#10220f;--gold:#f0b92a;--t1:#27391f;--t2:#3d3515;--t3:#3b2e24;--t4:#1f3238;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#141a12;--surface:#1d261b;--ink:#e8efe2;--mute:#a1b09a;--line:#2f3b2c;--green:#7fc58b;--on-green:#10220f;--gold:#f0b92a;--t1:#27391f;--t2:#3d3515;--t3:#3b2e24;--t4:#1f3238;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Bricolage Grotesque',system-ui,-apple-system,'Segoe UI',sans-serif;line-height:1.5}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);border-bottom:1px solid var(--line);z-index:9}
+.bar{display:flex;align-items:center;gap:14px;padding:12px 0}
+.brand{font-weight:800;font-size:1.4rem;letter-spacing:-.02em;margin-right:auto;color:var(--green)}
+.search{flex:1 1 240px;max-width:340px;padding:9px 14px;border:1px solid var(--line);border-radius:999px;background:var(--surface)}
+.cartbtn{border:0;background:var(--green);color:var(--on-green);padding:9px 16px;border-radius:999px;font-weight:600;cursor:pointer}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:36px;padding:56px 0 40px;align-items:center}
+h1{font-size:clamp(2.2rem,5.5vw,3.8rem);line-height:1.02;letter-spacing:-.03em;font-weight:800;margin:0 0 16px}
+.hero p{color:var(--mute);font-size:1.08rem;max-width:46ch;margin:0 0 24px}
+.btn{display:inline-block;border:0;background:var(--green);color:var(--on-green);padding:12px 22px;border-radius:10px;font-weight:600;cursor:pointer;text-decoration:none}
+.board{background:var(--surface);border:2px solid var(--ink);border-radius:14px;padding:18px 20px}
+.board h2{margin:0 0 4px;font-size:1.1rem}
+.board small{color:var(--mute)}
+.row{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px dashed var(--line)}
+.row:last-child{border:0}
+.row b{font-weight:600}.row span{color:var(--mute);font-size:.9rem;display:block}
+.row em{font-style:normal;font-weight:800;color:var(--green);white-space:nowrap}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 20px}
+.chip{border:1px solid var(--line);background:var(--surface);padding:7px 16px;border-radius:999px;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+h2.sec{font-size:1.7rem;letter-spacing:-.02em;margin:24px 0 4px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:18px;padding-bottom:56px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.tile{height:150px;display:grid;place-items:center;background-image:radial-gradient(circle at 50% 35%,rgba(255,255,255,.5),transparent 70%)}.tile svg{height:132px;width:auto}
+.field{display:block;width:100%;height:90px;border-radius:14px;margin-bottom:6px}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .field{filter:brightness(.55)}}
+:root[data-theme="dark"] .field{filter:brightness(.55)}
+.trust{display:flex;gap:8px 28px;flex-wrap:wrap;color:var(--mute);font-size:.92rem;padding:12px 0 4px}.trust b{color:var(--ink)}
+.rate{font-size:.85rem;font-weight:600}.rate small{font-weight:400;color:var(--mute)}
+.body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:4px;flex:1}
+.body h3{margin:0;font-size:1.05rem}
+.body p{margin:0;color:var(--mute);font-size:.9rem;flex:1}
+.meta{font-size:.82rem;color:var(--mute)}
+.buy{display:flex;justify-content:space-between;align-items:center;margin-top:10px}
+.price{font-weight:800;font-size:1.15rem}.price small{font-weight:400;color:var(--mute)}
+.add{border:1px solid var(--green);background:transparent;color:var(--green);padding:6px 14px;border-radius:8px;font-weight:600;cursor:pointer}
+.add:hover{background:var(--green);color:var(--on-green)}
+.empty{grid-column:1/-1;color:var(--mute);padding:30px 0}
+footer{border-top:1px solid var(--line);padding:28px 0;color:var(--mute);font-size:.9rem}
+.scrim{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;z-index:20}
+.scrim.on{display:block}
+aside{position:fixed;top:0;right:0;bottom:0;width:min(400px,100%);background:var(--surface);z-index:21;transform:translateX(100%);transition:transform .25s;display:flex;flex-direction:column;padding:calc(env(safe-area-inset-top,0px) + 16px) 18px calc(env(safe-area-inset-bottom,0px) + 16px)}
+aside.on{transform:none}
+aside header{position:static;display:flex;justify-content:space-between;align-items:center;background:none;border:0;padding:0 0 10px}
+aside h2{margin:0;font-size:1.3rem}
+.x{border:0;background:none;font-size:1.6rem;cursor:pointer;line-height:1}
+.items{flex:1;overflow:auto}
+.line{display:grid;grid-template-columns:1fr auto;gap:4px 10px;padding:12px 0;border-bottom:1px solid var(--line)}
+.qty{display:flex;align-items:center;gap:8px}
+.qty button{width:28px;height:28px;border-radius:8px;border:1px solid var(--line);background:none;cursor:pointer}
+.total{display:flex;justify-content:space-between;font-weight:800;font-size:1.15rem;padding:14px 0}
+label{display:block;font-size:.9rem;margin:10px 0 4px}
+.f{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg)}
+.err{color:#c0392b;font-size:.85rem;min-height:1.2em}
+@media (max-width:760px){.hero{grid-template-columns:1fr;padding-top:32px}.search{order:3;max-width:none;flex-basis:100%}}
+@media (prefers-reduced-motion:reduce){aside{transition:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header><div class="wrap bar">
+  <div class="brand">Farmgate</div>
+  <input class="search" id="q" type="search" placeholder="Search rice, seeds, manure…" aria-label="Search products">
+  <button class="cartbtn" id="open" aria-label="Open cart">Cart (<span id="count">0</span>)</button>
+</div></header>
+
+<main class="wrap">
+  <section class="hero">
+    <div>
+      <h1>Buy straight from the farm gate.</h1>
+      <p>Produce, seeds, manure and tools from growers you can name. No middlemen between you and the field.</p>
+      <a class="btn" href="#shop">Shop now</a>
+    </div>
+    <div class="board" aria-label="Today’s farm gate prices">
+      <h2>Today at the farm gate</h2>
+      <small>Fresh produce, price per unit</small>
+      <div id="board"></div>
+    </div>
+  </section>
+
+  <svg class="field" viewBox="0 0 1100 90" preserveAspectRatio="none" aria-hidden="true"><rect width="1100" height="90" fill="#cfe8f5"/><circle cx="930" cy="26" r="16" fill="#f6c945"/><path d="M0 58Q200 22 420 54T820 48T1100 38V90H0Z" fill="#9ccc82"/><path d="M0 74Q260 44 520 68T1100 62V90H0Z" fill="#4f9a52"/><path d="M0 86Q300 66 600 82T1100 78V90H0Z" fill="#2e6b3a"/></svg>
+  <div class="trust"><span><b>Direct</b> from named farms</span><span><b>Pay</b> on delivery</span><span><b>Quality checked</b> before dispatch</span></div>
+  <section id="shop">
+    <h2 class="sec">Shop by category</h2>
+    <div class="chips" id="chips" role="group" aria-label="Categories"></div>
+    <div class="grid" id="grid"></div>
+  </section>
+</main>
+
+<footer><div class="wrap">Farmgate is a demo store. Orders are not processed and no payment is taken.</div></footer>
+
+<div class="scrim" id="scrim"></div>
+<aside id="drawer" aria-label="Cart" aria-hidden="true">
+  <header><h2 id="dtitle">Your cart</h2><button class="x" id="close" aria-label="Close cart">×</button></header>
+  <div class="items" id="items"></div>
+  <div id="foot"></div>
+</aside>
+
+<script>
+const P=[
+{id:1,n:'Ponni rice',c:'Produce',e:'🌾',p:62,u:'kg',f:'Selvam Farms',d:'Unpolished and sun-dried. Sold by the kilo.'},
+{id:2,n:'Farm tomatoes',c:'Produce',e:'🍅',p:28,u:'kg',f:'Anbu Growers',d:'Picked ripe, packed the same morning.'},
+{id:3,n:'Red onions',c:'Produce',e:'🧅',p:35,u:'kg',f:'Mani Fields',d:'Cured for storage, firm and dry.'},
+{id:4,n:'Groundnuts',c:'Produce',e:'🥜',p:120,u:'kg',f:'Kumar Agro',d:'Shelled and cleaned, ready to roast or press.'},
+{id:5,n:'Banana (nendran)',c:'Produce',e:'🍌',p:45,u:'dozen',f:'Lakshmi Orchard',d:'Naturally ripened bunches.'},
+{id:6,n:'Hybrid tomato seeds',c:'Seeds',e:'🌱',p:180,u:'pack',f:'GreenRoot Seeds',d:'10 g pack. High germination, tested lot.'},
+{id:7,n:'Paddy seed',c:'Seeds',e:'🌾',p:55,u:'kg',f:'Selvam Farms',d:'Certified seed for the main season.'},
+{id:8,n:'Marigold seeds',c:'Seeds',e:'🌼',p:90,u:'pack',f:'GreenRoot Seeds',d:'Border crop that helps keep pests away.'},
+{id:9,n:'Vermicompost',c:'Fertilizers',e:'🪱',p:14,u:'kg',f:'Earthwork Co-op',d:'Fully matured, odour-free, 5 kg minimum.'},
+{id:10,n:'Neem cake',c:'Fertilizers',e:'🌳',p:32,u:'kg',f:'Earthwork Co-op',d:'Slow-release nutrition with natural pest cover.'},
+{id:11,n:'Farmyard manure',c:'Fertilizers',e:'🐄',p:8,u:'kg',f:'Anbu Growers',d:'Composted cow dung for base dressing.'},
+{id:12,n:'Knapsack sprayer, 16 L',c:'Tools',e:'🧴',p:1450,u:'piece',f:'KisanWorks',d:'Brass nozzle, padded straps, 1-year warranty.'},
+{id:13,n:'Drip irrigation kit',c:'Tools',e:'💧',p:2200,u:'kit',f:'KisanWorks',d:'Covers about 500 sq m with 16 mm tubing.'},
+{id:14,n:'Pruning shears',c:'Tools',e:'✂️',p:340,u:'piece',f:'KisanWorks',d:'Hardened steel blade with a safety lock.'}
+];
+const TILE={Produce:'--t1',Seeds:'--t2',Fertilizers:'--t3',Tools:'--t4'};
+const cats=['All','Produce','Seeds','Fertilizers','Tools'];
+const inr=n=>'₹'+new Intl.NumberFormat('en-IN').format(n);
+const ART={1:['sack','#e3d09a','RICE'],2:['round','#d9392b','#2e7d32'],3:['round','#a8325e','#8a6a3a'],4:['sack','#b98a52','NUTS'],5:['banana','#f2c230'],6:['packet','#d9392b','TOMATO'],7:['sack','#8bb04a','PADDY'],8:['packet','#f08a1c','FLOWER'],9:['sack','#5b4636','VERMI'],10:['sack','#7d8a3c','NEEM'],11:['sack','#8a6a4a','FYM'],12:['sprayer','#2f7fb5'],13:['drip','#2e6b3a'],14:['shears','#d9392b']};
+function art(id){const [t,c,l]=ART[id];let b='';
+if(t==='sack')b=`<path d="M30 32Q28 20 40 16H80Q92 20 90 32L96 92Q96 100 88 100H32Q24 100 24 92Z" fill="${c}"/><path d="M34 30L30 92H40L42 30Z" fill="#fff" opacity=".22"/><path d="M82 30L90 92H96L90 32Z" fill="#000" opacity=".15"/><path d="M38 16Q60 28 82 16L80 8Q60 18 40 8Z" fill="#000" opacity=".28"/><rect x="38" y="48" width="44" height="28" rx="3" fill="#fff" opacity=".92"/><text x="60" y="67" font-size="11" font-weight="800" text-anchor="middle" fill="#333" font-family="sans-serif">${l}</text>`;
+if(t==='round')b=`<circle cx="44" cy="64" r="28" fill="${c}"/><circle cx="82" cy="70" r="22" fill="${c}"/><circle cx="82" cy="70" r="22" fill="#000" opacity=".1"/><circle cx="34" cy="53" r="7" fill="#fff" opacity=".35"/><circle cx="74" cy="62" r="5" fill="#fff" opacity=".3"/><path d="M44 38l-9 6 9-2 9 2z" fill="${l}"/><path d="M82 50l-7 5 7-2 7 2z" fill="${l}"/>`;
+if(t==='banana')b=[0,10,20].map(o=>`<path d="M${22+o} 28Q${30+o} 90 ${88+o*.3} 80" fill="none" stroke="${c}" stroke-width="15" stroke-linecap="round"/><path d="M${18+o} 30Q${26+o} 88 ${84+o*.3} 76" fill="none" stroke="#fff" stroke-width="3" opacity=".3" stroke-linecap="round"/>`).join('')+`<path d="M24 28L34 12" stroke="#6b5a2a" stroke-width="8" stroke-linecap="round"/>`;
+if(t==='packet')b=`<path d="M34 14H86V94H34Z" fill="${c}"/><path d="M34 14H86V28H34Z" fill="#000" opacity=".22"/><path d="M34 28H44V94H34Z" fill="#fff" opacity=".2"/><circle cx="60" cy="54" r="17" fill="#fff" opacity=".92"/><path d="M60 66V50M60 54Q50 52 50 44Q58 44 60 54M60 52Q70 50 70 42Q62 42 60 52" stroke="#2e7d32" stroke-width="3" fill="#2e7d32" stroke-linecap="round"/><text x="60" y="86" font-size="8.5" font-weight="800" text-anchor="middle" fill="#fff" font-family="sans-serif">${l}</text>`;
+if(t==='sprayer')b=`<rect x="34" y="30" width="52" height="64" rx="16" fill="${c}"/><rect x="34" y="30" width="14" height="64" rx="7" fill="#fff" opacity=".22"/><rect x="48" y="18" width="24" height="14" rx="4" fill="#333"/><path d="M86 40Q104 40 104 62V90" stroke="#333" stroke-width="5" fill="none"/><rect x="40" y="52" width="40" height="22" rx="3" fill="#fff" opacity=".9"/><text x="60" y="67" font-size="10" font-weight="800" text-anchor="middle" fill="#333" font-family="sans-serif">16 L</text>`;
+if(t==='drip')b=`<ellipse cx="60" cy="58" rx="40" ry="34" fill="none" stroke="#222" stroke-width="7"/><ellipse cx="60" cy="58" rx="26" ry="21" fill="none" stroke="#222" stroke-width="7"/><circle cx="20" cy="58" r="5" fill="${c}"/><circle cx="100" cy="58" r="5" fill="${c}"/><circle cx="60" cy="24" r="5" fill="${c}"/><circle cx="60" cy="92" r="5" fill="${c}"/><circle cx="60" cy="58" r="7" fill="#2f7fb5"/>`;
+if(t==='shears')b=`<path d="M60 43L38 14M60 43L82 14" stroke="#b8bec4" stroke-width="9" stroke-linecap="round"/><path d="M60 43L34 96M60 43L86 96" stroke="${c}" stroke-width="10" stroke-linecap="round"/><circle cx="60" cy="43" r="6" fill="#555"/>`;
+return `<svg viewBox="0 0 120 110" aria-hidden="true"><ellipse cx="60" cy="102" rx="38" ry="6" fill="#000" opacity=".18"/>${b}</svg>`}
+let cat='All',term='',cart={};
+const $=id=>document.getElementById(id);
+
+$('board').innerHTML=P.filter(x=>x.c==='Produce').map(x=>`<div class="row"><div><b>${x.n}</b><span>${x.f}</span></div><em>${inr(x.p)}/${x.u}</em></div>`).join('');
+
+$('chips').innerHTML=cats.map(c=>`<button class="chip" data-c="${c}" aria-pressed="${c===cat}">${c}</button>`).join('');
+$('chips').onclick=e=>{const b=e.target.closest('.chip');if(!b)return;cat=b.dataset.c;
+  document.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',x.dataset.c===cat));renderGrid()};
+$('q').oninput=e=>{term=e.target.value.trim().toLowerCase();renderGrid()};
+
+function renderGrid(){
+  const list=P.filter(x=>(cat==='All'||x.c===cat)&&(x.n+' '+x.c+' '+x.f).toLowerCase().includes(term));
+  $('grid').innerHTML=list.length?list.map(x=>`<article class="card"><div class="tile" style="background-color:var(${TILE[x.c]})" aria-hidden="true">${art(x.id)}</div>
+  <div class="body"><span class="meta">${x.c} · ${x.f}</span><h3>${x.n}</h3><span class="rate"><span style="color:var(--gold)">★</span> ${(4.3+(x.id*7%6)/10).toFixed(1)} <small>(${x.id*37+40})</small></span><p>${x.d}</p>
+  <div class="buy"><span class="price">${inr(x.p)} <small>/ ${x.u}</small></span><button class="add" data-id="${x.id}" aria-label="Add ${x.n} to cart">Add</button></div></div></article>`).join('')
+  :'<p class="empty">No products match. Try another word or choose All.</p>';
+}
+$('grid').onclick=e=>{const b=e.target.closest('.add');if(!b)return;const id=b.dataset.id;cart[id]=(cart[id]||0)+1;count();
+  b.textContent='Added';setTimeout(()=>b.textContent='Add',900)};
+
+const total=()=>Object.entries(cart).reduce((s,[id,q])=>s+P.find(x=>x.id==id).p*q,0);
+function count(){$('count').textContent=Object.values(cart).reduce((a,b)=>a+b,0)}
+function openD(){$('drawer').classList.add('on');$('scrim').classList.add('on');$('drawer').setAttribute('aria-hidden','false');showCart();$('close').focus()}
+function closeD(){$('drawer').classList.remove('on');$('scrim').classList.remove('on');$('drawer').setAttribute('aria-hidden','true');$('open').focus()}
+$('open').onclick=openD;$('close').onclick=closeD;$('scrim').onclick=closeD;
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeD()});
+
+function showCart(){
+  $('dtitle').textContent='Your cart';
+  const ids=Object.keys(cart);
+  if(!ids.length){$('items').innerHTML='<p class="empty">Your cart is empty. Add something from the shop.</p>';$('foot').innerHTML='';return}
+  $('items').innerHTML=ids.map(id=>{const x=P.find(p=>p.id==id),q=cart[id];
+    return `<div class="line"><div><b>${x.n}</b><div class="meta">${inr(x.p)} / ${x.u}</div></div><b>${inr(x.p*q)}</b>
+    <div class="qty"><button data-a="-" data-id="${id}" aria-label="Decrease ${x.n}">−</button><span>${q}</span><button data-a="+" data-id="${id}" aria-label="Increase ${x.n}">+</button></div></div>`}).join('');
+  $('foot').innerHTML=`<div class="total"><span>Total</span><span>${inr(total())}</span></div><button class="btn" id="go" style="width:100%">Continue to checkout</button>`;
+  $('go').onclick=showCheckout;
+}
+$('items').onclick=e=>{const b=e.target.closest('[data-a]');if(!b)return;const id=b.dataset.id;
+  cart[id]+=b.dataset.a==='+'?1:-1;if(cart[id]<1)delete cart[id];count();showCart()};
+
+function showCheckout(){
+  $('dtitle').textContent='Delivery details';
+  $('items').innerHTML=`<label for="nm">Full name</label><input class="f" id="nm" autocomplete="name">
+  <label for="ph">Phone number</label><input class="f" id="ph" type="tel" autocomplete="tel">
+  <label for="ad">Delivery address</label><input class="f" id="ad" autocomplete="street-address">
+  <label for="pay">Payment</label><select class="f" id="pay"><option>Cash on delivery</option><option>UPI on delivery</option></select>
+  <p class="err" id="err" role="alert"></p>`;
+  $('foot').innerHTML=`<div class="total"><span>Total</span><span>${inr(total())}</span></div><button class="btn" id="place" style="width:100%">Place order</button><button class="add" id="back" style="width:100%;margin-top:8px">Back to cart</button>`;
+  $('back').onclick=showCart;
+  $('place').onclick=()=>{
+    const n=$('nm').value.trim(),p=$('ph').value.trim(),a=$('ad').value.trim();
+    if(!n||!/^[0-9+\s-]{10,14}$/.test(p)||!a){$('err').textContent='Enter your name, a 10-digit phone number and a delivery address.';return}
+    const id='FG'+Math.floor(10000+Math.random()*90000),amt=total();
+    cart={};count();$('dtitle').textContent='Order placed';
+    $('items').innerHTML=`<h3 id="ok" tabindex="-1">Thank you, <span id="who"></span>.</h3><p>Order <b>${id}</b> for <b>${inr(amt)}</b> is confirmed. Pay when it arrives.</p><p class="meta">This is a demo store, so nothing will be shipped.</p>`;
+    $('who').textContent=n;$('foot').innerHTML='<button class="btn" id="done" style="width:100%">Keep shopping</button>';
+    $('done').onclick=closeD;$('ok').focus();
+  };
+}
+renderGrid();
+</script>
+</body>
+</html>
